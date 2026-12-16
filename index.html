@@ -324,6 +324,15 @@ section::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:no
 .tl::before{content:'';position:absolute;left:-32px;top:5px;width:18px;height:18px;border-radius:50%;
   border:2px solid var(--cyan);background:#0a0c18;box-shadow:0 0 18px rgba(0,212,255,.6)}
 .tl:nth-child(2)::before{border-color:var(--violet);box-shadow:0 0 18px rgba(139,92,246,.6)}
+.tl.now{padding:14px 16px 16px;margin:0 0 22px -16px;border-radius:14px;
+  background:linear-gradient(140deg,rgba(0,212,255,.09),rgba(139,92,246,.06) 60%,transparent);
+  border:1px solid rgba(0,212,255,.24);box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)}
+.tl.now::before{left:-32px;top:19px;border-color:var(--cyan);background:#04121c;
+  box-shadow:0 0 0 5px rgba(0,212,255,.12),0 0 22px rgba(0,212,255,.85);animation:pulseDot 2.4s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 4px rgba(0,212,255,.10),0 0 18px rgba(0,212,255,.7)}
+  50%{box-shadow:0 0 0 9px rgba(0,212,255,.04),0 0 26px rgba(0,212,255,.95)}}
+.nowchip{margin-left:9px;font-size:10.5px;font-family:var(--mono);letter-spacing:.08em;vertical-align:2px;
+  color:#04121c;background:linear-gradient(90deg,var(--cyan),#7bd8ff);padding:2px 8px;border-radius:999px;font-weight:700}
 .tl-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:5px}
 .tl-head h3{font-size:17px;font-weight:700}
 .tl-head h3 em{font-style:normal;font-size:13.5px;color:var(--cyan);margin-left:9px;font-weight:600}
@@ -351,7 +360,7 @@ section::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:no
 
 /* ================= 视频墙 ================= */
 /* ===== 作品分类目录（参考 workbuddy 式三段目录） ===== */
-.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
 .catcard{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;
   border:1px solid var(--line);background:#0d1020;transition:.36s var(--ease)}
 .catcard:hover{transform:translateY(-6px);border-color:var(--line-cyan);
@@ -896,6 +905,23 @@ section.wm-on .watermark{opacity:1;transform:none}
 .shot3 .dc{background:#080a0e!important}
 .shot3 .dc img{object-fit:contain!important;object-position:top center!important;filter:saturate(.96)!important}
 
+/* 13. 质感增强：胶片颗粒 + 卡片扫光 + 目录四栏排版 */
+body::after{content:'';position:fixed;inset:0;z-index:64;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.catcard::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(112deg,transparent 32%,rgba(255,255,255,.10) 46%,transparent 60%);
+  transform:translateX(-120%);transition:transform .9s var(--ease)}
+.catcard:hover::after{transform:translateX(120%)}
+.catcard .cimg{aspect-ratio:3/4}
+.catcard .cmeta{padding:12px 14px 16px}
+.catcard .cmeta h3{font-size:16.5px}
+.catcard .cmeta p{font-size:11.5px}
+.catgrid{gap:12px}
+@media (max-width:1080px){.catcard .cimg{aspect-ratio:16/9}}
+@media (max-height:860px){.catcard .cimg{aspect-ratio:3/4!important}}
+.vcard .cap{letter-spacing:.02em}
+.tl.now li::before{background:rgba(125,232,255,.9)}
+
 </style>
 </head>
 <body>
@@ -977,7 +1003,7 @@ section.wm-on .watermark{opacity:1;transform:none}
         <span class="pill" data-edit="role"><i></i>TikTok 内容运营 · 拍摄剪辑 · 2 年 · 深圳</span>
       </div>
       <p class="heroint rv d3" data-edit="intro">
-        独立操盘 TikTok 美区带货短视频全流程，覆盖宠物、汽车工具、小家电、3C 数码、家居收纳、珠宝首饰等类目；
+        独立操盘 TikTok 美区带货短视频全流程，覆盖美区大码女装、宠物、汽车工具、小家电、3C 数码、家居收纳、珠宝首饰等类目；
         稳定日产 10–12 条，自建 Agent TikTok 工作流串起脚本、分镜到成片，单条最高播放 57.9 万。
       </p>
       <div class="pills rv d3" style="margin-top:16px">
@@ -994,7 +1020,7 @@ section.wm-on .watermark{opacity:1;transform:none}
         <div class="statcard"><div class="statnum c1">57.9 万</div><div class="statlabel">单条最高播放</div></div>
         <div class="statcard"><div class="statnum c2">$5.1K</div><div class="statlabel">单月最高成交</div></div>
         <div class="statcard"><div class="statnum c3">221</div><div class="statlabel">单月成交件数</div></div>
-        <div class="statcard"><div class="statnum c4">30 支</div><div class="statlabel">在线作品</div></div>
+        <div class="statcard"><div class="statnum c4">42 支</div><div class="statlabel">在线作品</div></div>
       </div>
     </div>
     <div class="photoframe rv d3">
@@ -1108,7 +1134,19 @@ section.wm-on .watermark{opacity:1;transform:none}
     <span class="eyebrow rv">Experience <em>· 工作经历</em></span>
     <h2 class="title rv d1">工作<span class="g">经历</span></h2>
     <div class="timeline">
-      <div class="tl rv d2">
+      <div class="tl now rv d2">
+        <div class="tl-head">
+          <h3>泽汇科技（深圳）<em>TikTok 拍剪师 · 美国站大码女装</em><span class="nowchip">在职</span></h3>
+          <span class="tl-time">2026.11 — 至今</span>
+        </div>
+        <ul>
+          <li>独立负责 <b style="color:#fff">@charmingashleyus（渠道号）</b> 与 <b style="color:#fff">@charmingashley.us（官号）</b> 两个美区账号的 AIGC 达人出镜短视频，脚本 → 素材生成 → 剪辑包装 → 发布全流程。</li>
+          <li>跑通"跟出单 / 复刻爆款 / 新对标"三类脚本矩阵：复刻已出单视频的钩子与节奏，换款换色批量测试，按播放与出单数据决定放量方向。</li>
+          <li>两个月累计交付 AIGC 成片 <b style="color:#fff">240+ 条</b>，双号稳定日产 6–8 条，覆盖衬衫、开衫、长袖、连衣裙、露肩 / 一字肩、阔腿裤等美区大码女装品类。</li>
+          <li><b style="color:#fff">代表成果：12 月 1–14 日双号累计播放 3.6 万、归因订单 57 单、归因 GMV $1,677.60；单条最高播放 4,139。</b></li>
+        </ul>
+      </div>
+      <div class="tl rv d3">
         <div class="tl-head">
           <h3>寓羊（广州）传媒有限责任公司<em>拍摄剪辑师</em></h3>
           <span class="tl-time">2026.03 — 2026.11</span>
@@ -1120,7 +1158,7 @@ section.wm-on .watermark{opacity:1;transform:none}
           <li><b style="color:#fff">代表成果：单条最高播放 57.9 万；7 月单月成交 GMV $5.1K、221 件；官号新店起号，10 月 1–26 日短视频成交 GMV $6.6K、110 单。</b></li>
         </ul>
       </div>
-      <div class="tl rv d3">
+      <div class="tl rv d4">
         <div class="tl-head">
           <h3>龙福建筑有限公司<em>剪辑 / 影像</em></h3>
           <span class="tl-time">2024.07 — 2026.02</span>
@@ -1168,7 +1206,7 @@ section.wm-on .watermark{opacity:1;transform:none}
       <div class="statcard"><div class="statnum c4 sm">57.9 万</div><div class="statlabel">单条最高播放</div></div>
       <div class="statcard"><div class="statnum c1 sm">$5.1K</div><div class="statlabel">达人号 · 7 月 GMV（221 单）</div></div>
       <div class="statcard"><div class="statnum c2 sm">$6.6K</div><div class="statlabel">官号 · 10 月 GMV（110 单）</div></div>
-      <div class="statcard"><div class="statnum c3 sm">30 支</div><div class="statlabel">已交付成片</div></div>
+      <div class="statcard"><div class="statnum c3 sm">42 支</div><div class="statlabel">已交付成片</div></div>
     </div>
   </div>
 </section>
@@ -1179,7 +1217,7 @@ section.wm-on .watermark{opacity:1;transform:none}
   <div class="wrap">
     <span class="eyebrow rv">Works <em>· 作品展示</em></span>
     <h2 class="title rv d1">作品<span class="g">目录</span></h2>
-    <p class="sub rv d2">30 支带货短视频 · 实拍剪辑 + AIGC 生成 · 点击分类查看</p>
+    <p class="sub rv d2">42 支带货短视频 · 实拍剪辑 + AIGC 生成 · 点击分类查看</p>
 
     <div class="catgrid rv d3">
       <div class="catcard" data-cat="commercial">
@@ -1217,6 +1255,19 @@ section.wm-on .watermark{opacity:1;transform:none}
           <span class="cnum">03 / HIGHLIGHTS</span>
           <h3>精选案例</h3>
           <p>官号起号案例 · 单月 GMV $6.6K · 57.9 万爆款</p>
+        </div>
+        <span class="cgo">查看 ▷</span>
+      </div>
+
+      <div class="catcard" data-cat="fashion">
+        <div class="cimg">
+          <span class="cn">12 WORKS</span>
+          <img src="assets/covers/f12.jpg" alt="美区大码女装 AIGC" loading="lazy" draggable="false">
+        </div>
+        <div class="cmeta">
+          <span class="cnum">04 / FASHION AIGC</span>
+          <h3>美区服装 AIGC</h3>
+          <p>AI 达人出镜 · 口播 / 变装 / 转场 · 双号日产 6–8 条</p>
         </div>
         <span class="cgo">查看 ▷</span>
       </div>
@@ -1673,9 +1724,15 @@ section.wm-on .watermark{opacity:1;transform:none}
         ['c08','拖车千斤顶 · AIGC'], ['c11','电动千斤顶 · AIGC'], ['c12','电动喷雾器 · AIGC']]},
       picks: { num:'03 / HIGHLIGHTS', title:'精选案例', items:[
         ['v13','家纺床品 · 爆款'], ['v14','宠物凉感垫 · 宠物垂类'], ['v18','AIGC 宠物用品 · 全 AI 生成'],
-        ['c09','官号起号 · 单月 GMV $6.6K'], ['c05','宠物喂食器 · 全 AI 生成']]}
+        ['c09','官号起号 · 单月 GMV $6.6K'], ['c05','宠物喂食器 · 全 AI 生成']]},
+      fashion: { num:'04 / FASHION AIGC', title:'TikTok 美区服装 AIGC', items:[
+        ['f01','达人室内口播 · 衬衫'], ['f02','仿达人口吻 · 针织开衫'], ['f03','口播长袖 · 卖点拆解'],
+        ['f04','猫眼变装 · 卡点'], ['f05','公交车站转场 · 场景切换'], ['f06','露肩版型 · 长袖'],
+        ['f07','一字肩 · 版型展示'], ['f08','印花阔腿裤 · 卖点演示'], ['f09','雪景夜景 · 裙装'],
+        ['f10','出单红裙 · 节日场景'], ['f11','新对标 · 闪面连衣裙'], ['f12','复刻爆款 · 圣诞树黑裙']]}
     };
-    const AI = new Set(['v07','v10','v15','v16','v17','v18','c01','c03','c04','c05','c06','c07','c08','c11','c12']);
+    const AI = new Set(['v07','v10','v15','v16','v17','v18','c01','c03','c04','c05','c06','c07','c08','c11','c12',
+      'f01','f02','f03','f04','f05','f06','f07','f08','f09','f10','f11','f12']);
     const LB = document.getElementById('catLB');
     const GRID = document.getElementById('catGrid');
     const NUM = document.getElementById('catNum');
