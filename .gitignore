@@ -1,5 +1,4 @@
-_dev/
-assets/_dev/
-assets/tmp/
 .hermes/
-*.log
+_dev/
+.DS_Store
+Thumbs.db
