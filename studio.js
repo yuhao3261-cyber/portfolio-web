@@ -31,17 +31,24 @@ const stories=[
  ['f14','绿裙夜行','以背影开场，等人物回头，再拍领口和腰线。最后留一个全身镜头，让观众看清走动时的裙摆。'],
  ['v13','床品焕新','先看铺好的整张床，再拉近看花纹。掀开被角，让观众在一个动作里看清正反两面的颜色。']
 ];
-let currentStory=0;
+let currentStory=0,stripReady=false;
 const strip=$('#strip');
 function pickStory(n){
  currentStory=(n+stories.length)%stories.length;
  const [id,title,note]=stories[currentStory];
  strip.dataset.id=id;strip.setAttribute('aria-label','播放'+title);
- strip.innerHTML=[0,1,2].map(i=>'<img src="assets/frames/'+id+'-'+i+'.webp" loading="lazy" alt="" draggable="false">').join('')+'<span aria-hidden="true">▶</span>';
+ strip.innerHTML=[0,1,2].map(i=>'<img '+(stripReady?'src':'data-src')+'="assets/frames/'+id+'-'+i+'.webp" loading="lazy" alt="" draggable="false">').join('')+'<span aria-hidden="true">▶</span>';
  $('#story').innerHTML='<small>'+kind(id)+'　/　00:'+pad(Math.round(times[id]))+'</small><h3>'+title+'</h3><p>'+note+'</p>';
  $('#storyIndex').textContent=pad(currentStory+1)+'  /  '+pad(stories.length)
 }
 pickStory(0);
+const stripWatch=new IntersectionObserver(entries=>{
+ if(!entries.some(e=>e.isIntersecting))return;
+ stripReady=true;
+ for(const im of strip.querySelectorAll('img[data-src]')){im.src=im.dataset.src;im.removeAttribute('data-src')}
+ stripWatch.disconnect()
+},{rootMargin:'360px 0px'});
+stripWatch.observe(strip);
 $('#backStory').onclick=()=>pickStory(currentStory-1);
 $('#nextStory').onclick=()=>pickStory(currentStory+1);
 function swipe(target,fn){
@@ -121,7 +128,7 @@ const cards=seq.map((id,i)=>{
  return b
 });
 function measure(){
- width=scene.clientWidth;height=scene.clientHeight;phone=width/height<.96 || (width<=760&&height>560);scene.classList.toggle('portrait',phone);
+ width=scene.clientWidth;height=scene.clientHeight;phone=width/height<.96 || (width<=760&&height>560);scene.classList.toggle('portrait',phone);scene.classList.toggle('landscape',!phone);
  for(let i=0;i<cards.length;i++){let b=cards[i];b.hidden=phone&&i>=16;
   const cells=phone?4:6;
   b.firstElementChild.style.backgroundPosition=(100*(i%cells)/(cells-1))+'% '+(100*Math.floor(i/cells)/(cells-1))+'%';

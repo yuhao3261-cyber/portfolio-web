@@ -154,8 +154,8 @@ footer .foot{gap:14px}footer .foot a{white-space:nowrap}
  body.lock .track,body.lock .face,body.lock .face i{animation-play-state:paused!important}
 }
 
-.tile .frame{display:block;inset:0;position:absolute;background-image:url(wall.webp);background-size:600% 600%;background-repeat:no-repeat;transition:transform .35s ease}
-.portrait .tile .frame{background-image:url(flight.webp);background-size:400% 400%}
+.tile .frame{display:block;inset:0;position:absolute;background-image:var(--sheet,none);background-size:600% 600%;background-repeat:no-repeat;transition:transform .35s ease}
+.landscape #vortex{--sheet:url(wall.webp)}.portrait .tile .frame{background-image:url(flight.webp);background-size:400% 400%}
 .tile[hidden]{display:none}
 @media(hover:hover){.tile:hover .frame{transform:scale(1.07)}}
 @media(max-width:760px) and (orientation:portrait){
