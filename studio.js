@@ -129,10 +129,10 @@ const cards=seq.map((id,i)=>{
 });
 function measure(){
  width=scene.clientWidth;height=scene.clientHeight;phone=width/height<.96 || (width<=760&&height>560);scene.classList.toggle('portrait',phone);scene.classList.toggle('landscape',!phone);
- for(let i=0;i<cards.length;i++){let b=cards[i];b.hidden=phone&&i>=16;
-  const cells=phone?4:6;
-  b.firstElementChild.style.backgroundPosition=(100*(i%cells)/(cells-1))+'% '+(100*Math.floor(i/cells)/(cells-1))+'%';
-  let w=phone?Math.min(width*.20,height*.114):Math.min(width*.091,height*.154);b.style.width=w+'px';b.style.height=w*1.26+'px'}
+ for(let i=0;i<cards.length;i++){let b=cards[i];b.hidden=phone&&i>=25;
+  const cells=phone?5:6;
+  if(!b.hidden)b.firstElementChild.style.backgroundPosition=(100*(i%cells)/(cells-1))+'% '+(100*Math.floor(i/cells)/(cells-1))+'%';
+  let w=phone?Math.min(width*.19,height*.119):Math.min(width*.091,height*.154);b.style.width=w+'px';b.style.height=w*1.26+'px'}
  onScroll()
 }
 function onScroll(){
@@ -145,18 +145,18 @@ function onScroll(){
 function wake(){if(!raf&&active&&!document.hidden&&!show.open&&!cv.open)raf=requestAnimationFrame(tick)}
 function tick(now){
  raf=0;if(!active||document.hidden||show.open||cv.open)return;
- if(phone&&now-last<31&&progress===goal&&!paused&&clock>.6){wake();return}
+ if(phone&&now-last<28&&progress===goal&&!paused&&clock>1.2){wake();return}
  let dt=Math.min(.05,(now-last)/1000);last=now;
  if(!paused)clock+=dt*(over<0?1:.18);
  let ease=1-Math.exp(-dt*11);progress+=ease*(goal-progress);
  if(Math.abs(progress-goal)<.0003)progress=goal;
  mx+=ease*((paused?0:pointer[0])-mx);my+=ease*((paused?0:pointer[1])-my);
  let p=progress,fade=smooth(p/.24),gather=smooth((p-.035)/.375),showWall=smooth((p-.63)/.21);
- let enter=paused?1:smooth(clock/(phone?.42:.9));
- for(let el of intro){el.style.opacity=1-fade;el.style.visibility=fade>=1?'hidden':'visible';el.style.filter=!phone&&fade>0&&fade<1?'blur('+fade*12+'px)':'none'}
+ let enter=paused?1:smooth(clock/1.15);
+ for(let el of intro){el.style.opacity=1-fade;el.style.visibility=fade>=1?'hidden':'visible';el.style.filter=fade>0&&fade<1?'blur('+fade*12+'px)':'none'}
  wall.style.opacity=showWall;wall.style.visibility=showWall?'visible':'hidden';wall.style.pointerEvents=showWall>.85?'auto':'none';wall.style.translate=(1-showWall)*50+'px 0';
  const w=width,h=height,pi=Math.PI,t=clock,d=Math.min(w*.59,h*.95);
- const count=phone?16:cards.length;
+ const count=phone?25:cards.length;
  for(let i=0;i<count;i++){
   const b=cards[i],n=i/count;
   const z=(n+t*.047)%1;
@@ -168,17 +168,6 @@ function tick(now){
   let alpha=(.38+.62*smooth(z*3))*smooth(z*15)*(1-smooth((z-.886)*8.77));
   if(phone)alpha*=1-.99*smooth((Math.abs(y)-h*.139)/(h*.091));
   else alpha*=1-.992*smooth((Math.abs(x)-w*.168)/(w*.092))*smooth((-y+h*.083)/(h*.146));
-  if(phone){
-   // One hero still and two concentric paths. Keep the typography clear.
-   const inner=i<=6,k=inner?i-1:i-7,theta=k*pi*2/(inner?6:9)+(inner?.37:-.19)*t+(inner?.32:.06);
-   const radius=Math.min(w*.328,h*.163)*(inner?1:1.52);
-   x=Math.cos(theta)*radius*(.86+.14*enter);
-   y=Math.sin(theta)*radius*.84+h*.023;
-   rz=Math.sin(theta*2+.41)*17;ry=Math.cos(theta)*-29;rx=Math.sin(theta)*14;
-   size=(inner?.93:.62)+.15*Math.sin(theta+.75);
-   alpha=(inner?.94:.52)*(1-.83*smooth((Math.abs(y-h*.023)-h*.158)/(h*.066)));
-   if(i===0){x=0;y=h*.023;size=1.47;alpha=1;ry=8*Math.sin(t*.71);rx=3;rz=-5+Math.sin(t*.77)*3}
-  }
   const focus=over===i&&p<.02||over===i&&p>.96;
   if(!phone)alpha*=1-.78*smooth((y-h*.24)/(h*.15))*smooth((Math.abs(x)-w*.18)/(w*.11));
   let blur=(smooth((z-.76)/.24)*4.7+(1-smooth(z/.18))*1.8)*(1-gather);
@@ -189,8 +178,8 @@ function tick(now){
   size=mix(size,.89+.16*Math.cos(spin),gather);
   rz=mix(rz,6*Math.sin(spin),gather);rx=mix(rx,-12,gather);ry=mix(ry,67*Math.cos(spin)+14,gather);
   alpha=mix(alpha,.68+.32*(.5+.5*Math.cos(spin)),gather);
-  let cols=phone?4:6,column=i%cols,row=Math.floor(i/cols);
-  let step=phone?Math.min(w*.265,h*.164):w*.112;
+  let cols=phone?5:6,column=i%cols,row=Math.floor(i/cols);
+  let step=phone?Math.min(w*.231,h*.157):w*.112;
   let ty=(row-(cols-1)/2)*step*1.31+Math.sin(t*.32)*step*.12;
   let tx=(column-(cols-1)/2)*step;
   let wallX=phone?tx:tx-w*.275+ty*.155;
@@ -199,11 +188,11 @@ function tick(now){
   x=mix(x,wallX,peel);y=mix(y,wallY,peel);rx=mix(rx,phone?10:-17,peel);ry=mix(ry,-16,peel);rz=mix(rz,-8,peel);
   size=mix(size,step/parseFloat(b.style.width)*.856,peel);
   alpha=mix(alpha,phone?1-smooth((wallY-Math.min(h*.028,h*.41-244))/(h*.13)):1,peel);
-  b.style.opacity=alpha*enter;b.style.zIndex=phone&&i===0&&p<.31?155:focus?200:Math.round(mix(100*z,55+40*Math.cos(spin),gather));b.style.pointerEvents=alpha>.4?'auto':'none';
-  b.style.filter=phone||focus||blur<(phone?1.6:.42)?'none':'blur('+Math.round(blur)+'px)';
+  b.style.opacity=alpha*enter;b.style.zIndex=focus?200:Math.round(mix(100*z,55+40*Math.cos(spin),gather));b.style.pointerEvents=alpha>.4?'auto':'none';
+  b.style.filter=focus||blur<(phone?1.6:.42)?'none':'blur('+Math.round(blur)+'px)';
   b.style.transform='translate3d(calc(-50% + '+x.toFixed(2)+'px),calc(-50% + '+y.toFixed(2)+'px),0) perspective(750px) rotateZ('+rz.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+(size*(focus?1.12:1)*(.72+.28*enter)).toFixed(4)+')'
  }
- if((!paused&&progress<.999)||progress!==goal)wake();
+ if((!paused&&scrollY<home.offsetHeight-100)||progress!==goal)wake();
 }
 function syncPause(){motion.classList.toggle('off',paused);motion.title=paused?'播放动效':'暂停动效';motion.setAttribute('aria-label',motion.title);wake()}
 motion.onclick=()=>{paused=!paused;syncPause()};
